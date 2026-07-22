@@ -1,0 +1,227 @@
+<!--
+  AVISO DE COPYRIGHT / DERECHOS DE AUTOR
+  © 2026 Joan Sebastian. Todos los derechos reservados.
+  Este código fuente, diseño, hoja de estilos y lógica es propiedad privada de Joan Sebastian.
+  Queda estrictamente prohibida la copia, distribución, modificación o uso no autorizado de este software sin consentimiento expreso por escrito.
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plantilla de Factura Inteligente</title>
+    <!-- Fuente Inter de Google Fonts para una tipografía premium -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Panel de control interactivo (se oculta en la impresión) -->
+        <aside class="control-panel">
+            <div class="panel-header">
+                <h2>Panel de Control</h2>
+                <p>Gestiona tu plantilla</p>
+            </div>
+            <div class="panel-actions">
+                <button id="btn-print" class="btn btn-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                    </svg>
+                    Imprimir / Guardar PDF
+                </button>
+                
+                <button id="btn-save" class="btn btn-secondary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/>
+                    </svg>
+                    Guardar Borrador
+                </button>
+
+                <button id="btn-load-demo" class="btn btn-accent">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+                    </svg>
+                    Cargar Ejemplo
+                </button>
+
+                <button id="btn-clear" class="btn btn-danger">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                    </svg>
+                    Limpiar Factura
+                </button>
+            </div>
+            
+            <div class="panel-options">
+                <h3>Opciones de IVA</h3>
+                <div class="iva-toggle-group">
+                    <label class="iva-label">
+                        <input type="radio" name="iva-rate" value="21" checked>
+                        <span>IVA 21% (General)</span>
+                    </label>
+                    <label class="iva-label">
+                        <input type="radio" name="iva-rate" value="10">
+                        <span>IVA 10% (Reducido)</span>
+                    </label>
+                    <label class="iva-label">
+                        <input type="radio" name="iva-rate" value="0">
+                        <span>Sin IVA (Exento)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="panel-instructions">
+                <h3>Instrucciones</h3>
+                <ul>
+                    <li>Haz clic en cualquier texto de la factura para editarlo directamente (Ej. Nombre del cliente, Concepto general, etc.).</li>
+                    <li>Usa los campos de la tabla para especificar materiales y cantidades. Los totales se calcularán de inmediato.</li>
+                    <li>Usa el botón "Añadir Línea" para registrar más materiales.</li>
+                    <li>Una vez terminada, haz clic en "Imprimir / Guardar PDF". En el diálogo que se abra, selecciona "Guardar como PDF" en tu navegador para generar el archivo.</li>
+                </ul>
+            </div>
+            
+            <div class="panel-copyright">
+                <p>&copy; 2026 - Protegido por derechos de autor - <a href="https://setian130g-lab.github.io/CodeWithJoan.com/index.html?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAdGRleARgh0BleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAac7IpHj9t0qmNvCLRp9_weMAkBYu6jOVQk6sZ3RsTzi61Cr_EaO4xEC0XLTYw_aem_Jhe6ajvIkrZTfCCpw_c8og" target="_blank" rel="noopener noreferrer">by joan sebastian</a></p>
+            </div>
+        </aside>
+
+        <!-- Lienzo de la Factura (simula una página A4) -->
+        <main class="invoice-canvas">
+            <article class="invoice-sheet" id="invoice">
+                <!-- Encabezado de la Factura -->
+                <header class="invoice-header">
+                    <div class="issuer-section">
+                        <!-- Datos del emisor editables -->
+                        <div class="issuer-details">
+                            <div class="editable issuer-name" contenteditable="true" id="issuer-name" data-placeholder="Nombre Comercial / Autónomo">Juan Pérez - Reformas Integrales</div>
+                            <div class="editable" contenteditable="true" id="issuer-nif" data-placeholder="NIF / CIF">NIF: 12345678X</div>
+                            <div class="editable" contenteditable="true" id="issuer-address" data-placeholder="Dirección fiscal">Calle Mayor, 15, Bajo B</div>
+                            <div class="editable" contenteditable="true" id="issuer-city" data-placeholder="Código Postal y Provincia">28001 Madrid</div>
+                            <div class="editable" contenteditable="true" id="issuer-contact" data-placeholder="Teléfono / Email">Tel: +34 600 000 000 | juan@reformasjerez.com</div>
+                        </div>
+                    </div>
+
+                    <div class="meta-section">
+                        <!-- Cargador de logotipo (Imagen) -->
+                        <div class="logo-upload-wrapper">
+                            <input type="file" id="logo-file-input" accept="image/*" style="display: none;">
+                            <div class="logo-upload-box" id="logo-upload-box" title="Haz clic para subir un logotipo (imagen)">
+                                <img id="logo-image-preview" src="" alt="Logotipo de la empresa" class="hidden">
+                                <div class="logo-upload-placeholder" id="logo-upload-placeholder">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                    </svg>
+                                    <span>Subir Logo</span>
+                                </div>
+                                <button type="button" class="btn-remove-logo hidden" id="btn-remove-logo" title="Eliminar logotipo">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <h1 class="invoice-title">FACTURA</h1>
+                        <div class="meta-grid">
+                            <div class="meta-label">Nº Factura:</div>
+                            <div class="meta-value editable" contenteditable="true" id="invoice-number" data-placeholder="Ej: F2026-001">F-2026-0042</div>
+                            
+                            <div class="meta-label">Fecha:</div>
+                            <div class="meta-value"><input type="date" id="invoice-date"></div>
+                            
+                            <div class="meta-label">Fecha Vcto:</div>
+                            <div class="meta-value"><input type="date" id="invoice-due-date"></div>
+                        </div>
+                    </div>
+                </header>
+
+                <hr class="divider">
+
+                <!-- Sección del Cliente -->
+                <section class="client-section">
+                    <h2 class="section-title">CLIENTE</h2>
+                    <div class="client-details">
+                        <div class="editable client-name" contenteditable="true" id="client-name" data-placeholder="Nombre del Cliente / Empresa">Asociación Vecinal La Unión</div>
+                        <div class="editable" contenteditable="true" id="client-nif" data-placeholder="NIF / CIF del Cliente">NIF: G87654321</div>
+                        <div class="editable" contenteditable="true" id="client-address" data-placeholder="Dirección del Cliente">Avenida de la Constitución, 45</div>
+                        <div class="editable" contenteditable="true" id="client-city" data-placeholder="Código Postal y Provincia del Cliente">28010 Madrid</div>
+                    </div>
+                </section>
+
+                <!-- Sección de Concepto / Comentario General -->
+                <section class="concept-section">
+                    <h2 class="section-title">CONCEPTO / ACTIVIDAD REALIZADA</h2>
+                    <div class="editable concept-textarea" contenteditable="true" id="activity-concept" data-placeholder="Escribe aquí un resumen detallado de la actividad o los trabajos realizados...">
+                        Reforma y adecuación del sistema de fontanería y saneamiento de los baños comunes de la sede social. Sustitución de tuberías de cobre antiguas por multicapa, instalación de nuevos sanitarios y griferías de bajo consumo, y adecuación de desagües. Incluye pruebas de presión y limpieza del espacio de trabajo.
+                    </div>
+                </section>
+
+                <!-- Tabla de Materiales / Detalles de Factura -->
+                <section class="items-section">
+                    <table class="items-table">
+                        <thead>
+                            <tr>
+                                <th class="col-desc">Descripción / Material</th>
+                                <th class="col-qty">Cant.</th>
+                                <th class="col-price">Precio Un.</th>
+                                <th class="col-total">Importe</th>
+                                <th class="col-actions"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="items-tbody">
+                            <!-- Filas dinámicas se insertan aquí vía JS -->
+                        </tbody>
+                    </table>
+                    
+                    <div class="table-actions">
+                        <button id="btn-add-item" class="btn-text">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                            </svg>
+                            Añadir Línea / Material
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Sección de Totales y Observaciones -->
+                <section class="summary-section">
+                    <div class="notes-block">
+                        <h2 class="section-title">Forma de Pago / Notas</h2>
+                        <div class="editable notes-content" contenteditable="true" id="payment-notes" data-placeholder="Especifica la cuenta bancaria para transferencia u otros comentarios de pago...">
+                            Transferencia bancaria al siguiente número de cuenta:<br>
+                            <strong>IBAN:</strong> ES34 2100 1234 5678 9012 3456<br>
+                            <strong>Plazo de pago:</strong> 15 días desde la fecha de factura.
+                        </div>
+                    </div>
+                    
+                    <div class="totals-block">
+                        <div class="totals-row">
+                            <span class="totals-label">Subtotal (Base Imponible)</span>
+                            <span class="totals-value" id="subtotal-val">0,00 €</span>
+                        </div>
+                        <div class="totals-row">
+                            <span class="totals-label" id="iva-label-text">IVA (21%)</span>
+                            <span class="totals-value" id="iva-val">0,00 €</span>
+                        </div>
+                        <hr class="totals-divider">
+                        <div class="totals-row total-final">
+                            <span class="totals-label">TOTAL FACTURA</span>
+                            <span class="totals-value" id="total-val">0,00 €</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Pie de página (se repite en impresión si es necesario) -->
+                <footer class="invoice-footer-note">
+                    <p>¡Gracias por su confianza!</p>
+                    <p class="legal-text">En cumplimiento de la normativa de facturación vigente. Documento emitido con fines informativos y contables.</p>
+                </footer>
+            </article>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
